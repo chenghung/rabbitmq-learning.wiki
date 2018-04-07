@@ -1,0 +1,1 @@
+Wiki for learning RabbitMQ
