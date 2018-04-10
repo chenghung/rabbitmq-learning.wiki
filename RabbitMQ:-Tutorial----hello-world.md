@@ -10,6 +10,9 @@
 * hello: queue name
 
 ## establish a connection
+
+http://www.squaremobius.net/amqp.node/channel_api.html#connect
+
 ```js
 const amqp = require('amqplib');
 
@@ -18,16 +21,31 @@ const conn = await amqp.connect(host);
 ```
 
 ## create a channel
+
+http://www.squaremobius.net/amqp.node/channel_api.html#model_createChannel
+
+channel是一個虛擬的rabbitmq的連線 \
+所有對RabbitMQ的操作都是透過channel \
+目的是用來重複使用一個TCP connection \
+避免同一個process對RabbitMQ建立太多連線 
+
 ```js
 const ch = await conn.createChannel();
 ```
 
 ## assert queue existed
+
+http://www.squaremobius.net/amqp.node/channel_api.html#channel_assertQueue
+
+如果queue不存在就建立它
 ```js
 const queue = await ch.assertQueue(q, { durable: false });
 ```
 
 ## Producer: send a message to queue
+
+http://www.squaremobius.net/amqp.node/channel_api.html#channel_sendToQueue
+
 ```js
 const q = 'hello';
 
@@ -42,6 +60,9 @@ setTimeout(async () => {
 ```
 
 ## Consumer: listen and process messages
+
+http://www.squaremobius.net/amqp.node/channel_api.html#channel_consume
+
 ```js
 const q = 'hello';
 
