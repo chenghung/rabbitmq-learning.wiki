@@ -25,3 +25,17 @@ $ sudo systemctl enable rabbitmq    # 設定開機自動啟動rabbitmq
 ```
 
 ## Docker
+
+```shell
+$ docker-compose up -d
+```
+
+```yml
+version: '2' 
+services:
+  rabbitmq:
+    image: rabbitmq:3.7.4-management
+    ports: 
+      - 5672:5672     # the default port of rabbitmq
+      - 15672:15672   # the port of admin web UI
+```
